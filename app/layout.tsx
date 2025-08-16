@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import localFont from "next/font/local";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const gilroyFont = localFont({
+  src: [
+    { path: "./fonts/Gilroy-Bold.woff", weight: "700" },
+    { path: "./fonts/Gilroy-Regular.woff", weight: "400" },
+    { path: "./fonts/Gilroy-Medium.woff", weight: "500" }
+  ],
+  variable: "--font-gilroy",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const interFont = localFont({
+  src: [
+    { path: "./fonts/Inter-Regular.woff", weight: "400" },
+    { path: "./fonts/Inter-SemiBold.woff", weight: "600" },
+  ],
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -23,9 +30,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${gilroyFont.variable} ${interFont.variable} antialiased`}
       >
         {children}
       </body>
